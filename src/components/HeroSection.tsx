@@ -120,65 +120,47 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onEstablishLink }) => 
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Interactive 3D Three.js Cyber Robot Component */}
+        {/* Right Column: Interactive 3D Three.js Cyber Robot Component (Borderless) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, x: 30 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 relative flex justify-center items-center"
+          className="lg:col-span-5 relative flex justify-center items-center h-[460px] sm:h-[520px] lg:h-[580px] w-full"
         >
-          <div className="relative w-full max-w-lg aspect-square group">
-            {/* Glowing Backdrop Canvas Effect */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#00f0ff]/25 via-[#6f00be]/35 to-transparent rounded-3xl blur-3xl group-hover:blur-[60px] transition-all duration-700 pointer-events-none" />
+          {/* Glowing Ambient Radial Glow */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#00f0ff]/20 via-[#6f00be]/25 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
-            {/* 3D Robot WebGL Container */}
-            <div className="glass-panel p-2 rounded-3xl border border-white/15 shadow-2xl relative z-10 overflow-hidden group-hover:border-[#00f0ff]/50 transition-colors duration-500 bg-[#0d0d12]/90 w-full h-full min-h-[380px] sm:min-h-[440px] flex flex-col">
-              {/* Window Header */}
-              <div className="px-4 py-2.5 bg-[#131318] rounded-t-2xl border-b border-white/10 flex items-center justify-between font-code text-[11px] text-[#00f0ff]">
-                <div className="flex gap-1.5 items-center">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                  <span className="ml-2 text-[#b9cacb]/70 text-[10px]">AI_AGENT_CORE.3js</span>
-                </div>
-                <span className="text-[10px] bg-[#00dbe9]/10 px-2.5 py-0.5 rounded-full border border-[#00dbe9]/30 text-[#00f0ff] font-bold">
-                  Interactive 3D WebGL
-                </span>
-              </div>
+          {/* Borderless 3D Canvas Container */}
+          <div className="w-full h-full relative flex items-center justify-center">
+            <Robot3DCanvas />
 
-              {/* Three.js Canvas Render Container */}
-              <div className="relative flex-1 rounded-b-2xl overflow-hidden min-h-[340px]">
-                <Robot3DCanvas />
+            {/* Floating Holographic Tech Badges */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-6 left-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#00dbe9]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#00f0ff] flex items-center gap-2 shadow-xl pointer-events-none"
+            >
+              <span className="material-symbols-outlined text-base text-[#00f0ff]">smart_toy</span>
+              AI Robot Agent
+            </motion.div>
 
-                {/* Floating Holographic Tech Badges */}
-                <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-xl border border-[#00dbe9]/40 bg-black/70 backdrop-blur-md font-code text-[11px] text-[#00f0ff] flex items-center gap-1.5 shadow-lg pointer-events-none"
-                >
-                  <span className="material-symbols-outlined text-sm text-[#00f0ff]">smart_toy</span>
-                  AI Robot Agent
-                </motion.div>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+              className="absolute bottom-8 right-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#ffb0cd]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#ffb0cd] flex items-center gap-2 shadow-xl pointer-events-none"
+            >
+              <span className="material-symbols-outlined text-base text-[#ffb0cd]">hub</span>
+              LangGraph Core
+            </motion.div>
 
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                  className="absolute bottom-4 right-4 glass-panel px-3 py-1.5 rounded-xl border border-[#ffb0cd]/40 bg-black/70 backdrop-blur-md font-code text-[11px] text-[#ffb0cd] flex items-center gap-1.5 shadow-lg pointer-events-none"
-                >
-                  <span className="material-symbols-outlined text-sm text-[#ffb0cd]">hub</span>
-                  LangGraph Core
-                </motion.div>
-
-                <motion.div
-                  animate={{ x: [0, 6, 0] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  className="absolute bottom-4 left-4 glass-panel px-3 py-1.5 rounded-xl border border-[#ddb7ff]/40 bg-black/70 backdrop-blur-md font-code text-[11px] text-[#ddb7ff] flex items-center gap-1.5 shadow-lg pointer-events-none"
-                >
-                  <span className="material-symbols-outlined text-sm text-[#ddb7ff]">speed</span>
-                  Sub-Second Latency
-                </motion.div>
-              </div>
-            </div>
+            <motion.div
+              animate={{ x: [0, 6, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+              className="absolute bottom-8 left-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#ddb7ff]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#ddb7ff] flex items-center gap-2 shadow-xl pointer-events-none"
+            >
+              <span className="material-symbols-outlined text-base text-[#ddb7ff]">speed</span>
+              Sub-Second Latency
+            </motion.div>
           </div>
         </motion.div>
       </div>
