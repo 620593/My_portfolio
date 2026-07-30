@@ -15,9 +15,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
 
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     if (selectedFilter === 'ALL') return true;
-    if (selectedFilter === 'GENAI & AGENTIC') return project.tags.some(t => ['LangGraph', 'Multi-Agent', 'LLMs', 'Groq LLMs'].includes(t));
+    if (selectedFilter === 'GENAI & AGENTIC') return project.tags.some(t => ['LangGraph', 'Multi-Agent', 'LLMs', 'Groq LLMs', 'Groq LLaMA 3.3', 'RAG Pipeline'].includes(t));
     if (selectedFilter === 'DEEP LEARNING') return project.tags.some(t => ['PyTorch', 'CRNN', 'CNN', 'BiLSTM'].includes(t));
-    if (selectedFilter === 'VECTOR SEARCH') return project.tags.some(t => ['FAISS', 'ResNet-50', 'Vector Search'].includes(t));
+    if (selectedFilter === 'VECTOR SEARCH') return project.tags.some(t => ['FAISS', 'ResNet-50', 'Vector Search', 'Qdrant Cloud', 'BM25'].includes(t));
     return true;
   });
 

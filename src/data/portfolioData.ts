@@ -27,11 +27,31 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: 'enterprise-rag-chatbot',
+    title: 'Enterprise RAG Chatbot',
+    subtitle: 'HYBRID SEARCH + LANGGRAPH RAG',
+    version: 'v2.0.0',
+    badgeType: 'cyan',
+    icon: 'psychology',
+    image: '/projects/rag-chatbot.jpg',
+    description: 'A production-grade, multi-modal Retrieval-Augmented Generation (RAG) chatbot platform that ingests PDFs, DOCX files, and images, indexes them using dense + sparse hybrid search, and answers questions with precise source citations powered by Groq LLaMA 3.3 70B.',
+    fullDetails: 'Features multi-format document ingestion (PDF with table extraction, DOCX with headings & tables, Tesseract OCR for images, and plain TXT/MD), Anthropic-style contextual chunk enrichment (1-3 LLM-generated context sentences prepended per chunk), Qdrant Cloud dense vector search (1024-dim BGE-large) fused with BM25 sparse keyword search via Reciprocal Rank Fusion (RRF), and a stateful 4-node LangGraph pipeline (Query Rewrite → Hybrid Retrieve → Relevance Grade → LLM Generate). Includes live swagger docs and persistent Qdrant cloud storage.',
+    bullets: [
+      'Multi-format document ingestion for PDF (with table extraction), DOCX (headings & tables), PNG/JPG/WEBP (Tesseract OCR), and TXT/MD files with Anthropic-style contextual chunk enrichment.',
+      'Hybrid Retrieval (Dense + Sparse) fusing Qdrant Cloud 1024-dim vector search with BM25 keyword search using Reciprocal Rank Fusion (RRF).',
+      'State-driven 4-node LangGraph RAG pipeline (Query Rewrite ➔ Hybrid Retrieve ➔ Grade Relevance ➔ LLM Generate) powered by Groq LLaMA 3.3 70B inference with full source citations.'
+    ],
+    tags: ['LangGraph', 'FastAPI', 'Groq LLaMA 3.3', 'Qdrant Cloud', 'BM25', 'RAG Pipeline', 'OCR', 'Render'],
+    githubUrl: 'https://github.com/620593/RAG-Chatbot',
+    demoUrl: 'https://rag-chatbot-api.onrender.com',
+    metrics: 'Groq LLaMA 3.3 70B ultra-fast inference & Qdrant+BM25 RRF hybrid recall'
+  },
+  {
     id: 'ai-interview-prep',
     title: 'AI-Powered Interview Preparation Assistant',
     subtitle: 'MULTI-AGENT LLM SYSTEM',
     version: 'v1.2.0',
-    badgeType: 'cyan',
+    badgeType: 'purple',
     icon: 'smart_toy',
     image: '/projects/interview-prep.jpg',
     description: 'Designed and developed a LangGraph-based multi-agent LLM system that generates personalized interview preparation roadmaps based on target company, role, and preparation timeline.',
