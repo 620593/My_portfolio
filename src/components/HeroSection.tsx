@@ -120,47 +120,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onEstablishLink }) => 
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Interactive 3D Three.js Cyber Robot Component (Borderless) */}
+        {/* Right Column: Interactive 3D Three.js Full-Body Chitti Robot Component (Clean, No Badges/Circles) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, x: 30 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 relative flex justify-center items-center h-[460px] sm:h-[520px] lg:h-[580px] w-full"
+          className="lg:col-span-5 relative flex justify-center items-center h-[520px] sm:h-[600px] lg:h-[680px] w-full"
         >
-          {/* Glowing Ambient Radial Glow */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#00f0ff]/20 via-[#6f00be]/25 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+          {/* Subtle Ambient Glow */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#00f0ff]/15 via-[#6f00be]/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
-          {/* Borderless 3D Canvas Container */}
+          {/* Borderless 3D Full-Body Canvas Container */}
           <div className="w-full h-full relative flex items-center justify-center">
             <Robot3DCanvas />
-
-            {/* Floating Holographic Tech Badges */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-6 left-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#00dbe9]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#00f0ff] flex items-center gap-2 shadow-xl pointer-events-none"
-            >
-              <span className="material-symbols-outlined text-base text-[#00f0ff]">smart_toy</span>
-              AI Robot Agent
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute bottom-8 right-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#ffb0cd]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#ffb0cd] flex items-center gap-2 shadow-xl pointer-events-none"
-            >
-              <span className="material-symbols-outlined text-base text-[#ffb0cd]">hub</span>
-              LangGraph Core
-            </motion.div>
-
-            <motion.div
-              animate={{ x: [0, 6, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              className="absolute bottom-8 left-2 glass-panel px-3.5 py-2 rounded-2xl border border-[#ddb7ff]/40 bg-black/60 backdrop-blur-md font-code text-xs text-[#ddb7ff] flex items-center gap-2 shadow-xl pointer-events-none"
-            >
-              <span className="material-symbols-outlined text-base text-[#ddb7ff]">speed</span>
-              Sub-Second Latency
-            </motion.div>
           </div>
         </motion.div>
       </div>
