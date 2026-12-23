@@ -1,6 +1,4 @@
-import React, { useState } from 'react';
-import { ShaderBackground } from './components/ShaderBackground';
-import { CustomCursor } from './components/CustomCursor';
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TechMarquee } from './components/TechMarquee';
@@ -10,73 +8,31 @@ import { AcademicSection } from './components/AcademicSection';
 import { MilestonesSection } from './components/MilestonesSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
-import { EstablishLinkModal } from './components/EstablishLinkModal';
-import { ProjectDetailModal } from './components/ProjectDetailModal';
+import { ContactModal } from './components/ContactModal';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { Project } from './types';
 
 export default function App() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isLinkOpen, setIsLinkOpen] = useState(false);
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [dialog, setDialog] = useState<'resume' | 'contact' | 'terminal' | null>(null);
+  const close = () => setDialog(null);
+  const resume = () => setDialog('resume');
+  const contact = () => setDialog('contact');
 
   return (
-    <div className="relative min-h-screen bg-[#0a0a0f] text-[#e4e1e9] scanline-overlay overflow-x-hidden selection:bg-[#00dbe9]/30 selection:text-[#00f0ff]">
-      {/* Background Neural Shader Canvas */}
-      <ShaderBackground />
-
-      {/* Trailing Custom Cursor */}
-      <CustomCursor />
-
-      {/* Header Navigation */}
-      <Navbar
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-      />
-
-      {/* Main Content Sections */}
-      <main className="relative z-10">
-        <HeroSection onEstablishLink={() => setIsLinkOpen(true)} />
+    <div id="top">
+      <a className="skip" href="#main">Skip to content</a>
+      <Navbar onOpenResume={resume} onOpenTerminal={() => setDialog('terminal')} onContact={contact} />
+      <main id="main">
+        <HeroSection onContact={contact} />
         <TechMarquee />
         <OriginsSection />
-        <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+        <ProjectsSection />
         <AcademicSection />
         <MilestonesSection />
       </main>
-
-      {/* Footer */}
       <Footer />
-
-      {/* Interactive Overlays & Modals */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
-
-      <EstablishLinkModal
-        isOpen={isLinkOpen}
-        onClose={() => setIsLinkOpen(false)}
-      />
-
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-
-      <InteractiveTerminal
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-        onOpenResume={() => {
-          setIsTerminalOpen(false);
-          setIsResumeOpen(true);
-        }}
-        onOpenLink={() => {
-          setIsTerminalOpen(false);
-          setIsLinkOpen(true);
-        }}
-      />
+      {dialog === 'resume' && <ResumeModal onClose={close} />}
+      {dialog === 'contact' && <ContactModal onClose={close} />}
+      <InteractiveTerminal isOpen={dialog === 'terminal'} onClose={close} onOpenResume={resume} onOpenLink={contact} />
     </div>
   );
 }
-

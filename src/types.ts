@@ -1,20 +1,20 @@
-import { ReactNode } from 'react';
-
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  version: string;
   badgeType: 'cyan' | 'purple' | 'pink';
-  icon: string;
-  image?: string;
+  image: string;
+  alt: string;
   description: string;
-  fullDetails?: string;
-  bullets?: string[];
+  approach: string;
+  outcome: string;
+  architecture: string[];
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
-  metrics?: string;
+  demoLabel?: string;
+  evidenceUrl?: string;
+  note?: string;
 }
 
 export interface EducationItem {
@@ -47,15 +47,6 @@ export interface LeadershipItem {
   role: string;
   organization: string;
   period: string;
-  description?: string;
-  bullets?: string[];
+  description: string;
   icon?: string;
-}
-
-export interface TerminalLog {
-  id: string;
-  command: string;
-  output: string | ReactNode;
-  timestamp: string;
-  type: 'cmd' | 'system' | 'error' | 'success';
 }

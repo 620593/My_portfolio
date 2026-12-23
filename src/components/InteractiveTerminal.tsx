@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { Modal } from './Modal';
 import { PERSONAL_INFO, PROJECTS_DATA, SKILL_CATEGORIES, EDUCATION_DATA, LEADERSHIP_DATA, MILESTONES_DATA } from '../data/portfolioData';
 
 interface InteractiveTerminalProps {
@@ -29,7 +29,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       content: (
         <div className="space-y-1">
           <p className="text-[#00f0ff] font-bold">NEURAL TERMINAL OS v2.4 [PATHIVADA RANJITH KUMAR CORE]</p>
-          <p className="text-[#b9cacb]/80">Type <span className="text-[#00f0ff] font-bold">help</span> to list available commands or <span className="text-[#ddb7ff] font-bold">ask &lt;question&gt;</span> to query the Neural AI Assistant.</p>
+          <p className="text-[#c4cde2]">Type <span className="text-[#00f0ff] font-bold">help</span> to list available commands or <span className="text-[#ddb7ff] font-bold">ask &lt;question&gt;</span> to search project summaries.</p>
         </div>
       ),
     },
@@ -39,7 +39,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+      bottomRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [logs, isOpen]);
 
@@ -65,7 +65,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
 
     if (lower === 'help') {
       responseNode = (
-        <div className="space-y-1 text-xs">
+        <div className="space-y-1 text-sm">
           <p className="text-[#00f0ff] font-bold mb-2">AVAILABLE SYSTEM COMMANDS:</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">whoami</span> - Display engineer bio & profile objective</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">projects</span> - List all Neural Constellation projects</p>
@@ -73,34 +73,34 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">education</span> - Academic history & CGPA logs</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">leadership</span> - Display leadership roles & fest activities</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">milestones</span> - Competitive benchmarks & honors</p>
-          <p><span className="text-[#ddb7ff] font-bold inline-block w-28">contact</span> - Establish signal link & contact details</p>
+          <p><span className="text-[#ddb7ff] font-bold inline-block w-28">contact</span> - Show contact details</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">resume</span> - Trigger curriculum vitae viewer</p>
-          <p><span className="text-[#ddb7ff] font-bold inline-block w-28">ask &lt;msg&gt;</span> - Query the AI Assistant directly</p>
+          <p><span className="text-[#ddb7ff] font-bold inline-block w-28">ask &lt;msg&gt;</span> - Search project summaries</p>
           <p><span className="text-[#ddb7ff] font-bold inline-block w-28">clear</span> - Clear terminal logs</p>
         </div>
       );
     } else if (lower === 'whoami' || lower === 'bio') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">{PERSONAL_INFO.name} :: {PERSONAL_INFO.title}</p>
           <p className="text-[#e4e1e9]">{PERSONAL_INFO.profileObjective}</p>
         </div>
       );
     } else if (lower === 'projects' || lower === 'artifacts') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">PROJECT REPOSITORY:</p>
           {PROJECTS_DATA.map((p) => (
             <div key={p.id} className="pl-3 border-l-2 border-[#00dbe9]/40 py-1">
-              <span className="text-[#e4e1e9] font-bold">{p.title}</span> ({p.subtitle}) <span className="text-[#ddb7ff]">[{p.version}]</span>
-              <p className="text-[#b9cacb]/80 text-[11px]">{p.description}</p>
+              <span className="text-[#e4e1e9] font-bold">{p.title}</span> ({p.subtitle})
+              <p className="text-[#c4cde2] text-sm">{p.description}</p>
             </div>
           ))}
         </div>
       );
     } else if (lower === 'skills' || lower === 'core') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">TECHNICAL ARSENAL:</p>
           {SKILL_CATEGORIES.map((cat, idx) => (
             <div key={idx}>
@@ -112,7 +112,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       );
     } else if (lower === 'education') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">ACADEMIC LOG:</p>
           {EDUCATION_DATA.map((e, idx) => (
             <p key={idx} className="text-[#b9cacb]">
@@ -123,7 +123,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       );
     } else if (lower === 'leadership' || lower === 'activities') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">LEADERSHIP & ACTIVITIES:</p>
           {LEADERSHIP_DATA.map((l) => (
             <p key={l.id} className="text-[#b9cacb]">
@@ -134,7 +134,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       );
     } else if (lower === 'milestones' || lower === 'achievements') {
       responseNode = (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 text-sm">
           <p className="text-[#00f0ff] font-bold">KEY MILESTONES:</p>
           {MILESTONES_DATA.map((m) => (
             <p key={m.id} className="text-[#b9cacb]">
@@ -145,8 +145,8 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       );
     } else if (lower === 'contact' || lower === 'link') {
       responseNode = (
-        <div className="space-y-1 text-xs">
-          <p className="text-[#00f0ff] font-bold">SIGNAL LINK PROTOCOL:</p>
+        <div className="space-y-1 text-sm">
+          <p className="text-[#00f0ff] font-bold">CONTACT</p>
           <p>Phone: {PERSONAL_INFO.phone}</p>
           <p>Email: {PERSONAL_INFO.email}</p>
           <p>Location: {PERSONAL_INFO.location}</p>
@@ -154,9 +154,9 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
           <p>LinkedIn: {PERSONAL_INFO.linkedin}</p>
           <button
             onClick={onOpenLink}
-            className="mt-2 text-xs text-[#00f0ff] underline cursor-pointer font-bold"
+            className="mt-2 text-sm text-[#00f0ff] underline cursor-pointer font-bold"
           >
-            Click here to launch Signal Link Form
+            Open contact options
           </button>
         </div>
       );
@@ -164,26 +164,16 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       onOpenResume();
       responseNode = <p className="text-[#00f0ff]">Opening Resume View...</p>;
     } else if (lower.startsWith('ask ')) {
-      const question = cmd.substring(4);
-      let answer = `Pathivada Ranjith Kumar specializes in multi-agent orchestration (LangGraph), RAG pipelines, FastAPI backends, and PyTorch deep learning models. Regarding "${question}", his architecture prioritizes sub-second latency and zero prompt hallucination.`;
-      
-      if (question.toLowerCase().includes('agent') || question.toLowerCase().includes('langgraph')) {
-        answer = 'Pathivada Ranjith Kumar has built autonomous multi-agent interview preparation systems using LangGraph and stateful agentic workflows that personalize candidate roadmaps dynamically.';
-      } else if (question.toLowerCase().includes('crnn') || question.toLowerCase().includes('htr')) {
-        answer = 'The HTR Engine utilizes a hybrid CNN-BiLSTM deep neural network trained with Connectionist Temporal Classification (CTC) loss to transcribe handwritten text with 92%+ accuracy.';
-      } else if (question.toLowerCase().includes('rag') || question.toLowerCase().includes('vector')) {
-        answer = 'In RAG and vector similarity systems, Ranjith leverages FAISS indexing and ResNet feature embeddings for sub-10ms similarity search queries on large embedding datasets.';
-      }
-
-      responseNode = (
-        <div className="space-y-1 text-xs p-3 bg-white/5 rounded-lg border border-[#00dbe9]/30">
-          <p className="text-[#00f0ff] font-bold">🤖 NEURAL ASSISTANT RESPONSE:</p>
-          <p className="text-[#e4e1e9] leading-relaxed">{answer}</p>
-        </div>
+      const words = lower.slice(4).split(/\W+/).filter(word => word.length > 2);
+      const project = PROJECTS_DATA.find(p =>
+        words.some(word => [p.id, p.title, ...p.tags].join(' ').toLowerCase().includes(word))
       );
+      responseNode = project
+        ? <p>{project.title} — {project.approach} {project.outcome}</p>
+        : <p>Try a project name or technology, such as “ask HTR” or “ask LangGraph”.</p>;
     } else {
       responseNode = (
-        <p className="text-red-400 text-xs">
+        <p className="text-rose-300 text-sm">
           Command not recognized: '{cmd}'. Type <span className="text-[#00f0ff] font-bold">help</span> for command reference.
         </p>
       );
@@ -199,74 +189,19 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
     setInputVal('');
   };
 
+  if (!isOpen) return null;
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-panel w-full max-w-3xl rounded-3xl border border-[#00dbe9]/40 flex flex-col h-[75vh] overflow-hidden shadow-2xl relative bg-[#050505]"
-          >
-            {/* Terminal Header Bar */}
-            <div className="px-6 py-4 bg-[#131318] border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
-                </div>
-                <span className="font-code text-xs text-[#00f0ff] font-bold tracking-widest uppercase">
-                  NEURAL_TERMINAL :: PRK_CORE
-                </span>
-              </div>
-
-              <button
-                onClick={onClose}
-                className="p-1.5 rounded-lg border border-white/10 text-[#b9cacb] hover:text-[#00f0ff] hover:bg-white/5 transition-colors cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-lg">close</span>
-              </button>
-            </div>
-
-            {/* Terminal Logs Output */}
-            <div className="flex-1 p-6 overflow-y-auto space-y-4 font-code text-xs text-[#e4e1e9]">
-              {logs.map((log) => (
-                <div key={log.id} className="space-y-1">
-                  {log.content}
-                </div>
-              ))}
-              <div ref={bottomRef} />
-            </div>
-
-            {/* Terminal Input Prompt */}
-            <form onSubmit={handleCommand} className="p-4 bg-[#0d1117] border-t border-white/10 flex items-center gap-3">
-              <span className="font-code text-sm text-[#00f0ff] font-bold">$</span>
-              <input
-                type="text"
-                autoFocus
-                value={inputVal}
-                onChange={(e) => setInputVal(e.target.value)}
-                placeholder="Type 'help', 'projects', 'skills', or 'ask <question>'..."
-                className="flex-1 bg-transparent border-none text-[#e4e1e9] font-code text-xs focus:outline-none placeholder-[#b9cacb]/40"
-              />
-              <button
-                type="submit"
-                className="font-code text-[11px] px-4 py-1.5 rounded bg-[#00dbe9]/20 text-[#00f0ff] border border-[#00dbe9]/40 hover:bg-[#00dbe9] hover:text-[#00363a] font-bold transition-all cursor-pointer"
-              >
-                EXECUTE
-              </button>
-            </form>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <Modal title="Neural terminal" onClose={onClose} className="terminal">
+      <div className="modal-body font-code" role="log" aria-label="Command history" tabIndex={0}>
+        {logs.map(log => <div key={log.id}>{log.content}</div>)}
+        <div ref={bottomRef} />
+      </div>
+      <form onSubmit={handleCommand}>
+        <span aria-hidden="true">$</span>
+        <input data-initial-focus aria-label="Command" value={inputVal}
+          onChange={e => setInputVal(e.target.value)} placeholder="Type help" />
+        <button className="btn primary">Run</button>
+      </form>
+    </Modal>
   );
 };
