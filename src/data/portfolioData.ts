@@ -5,7 +5,7 @@ export const PERSONAL_INFO = {
   handle: '<PRK/>',
   title: 'AI & Data Engineer',
   resume: '/Pathivada-Ranjith-Kumar-Resume.pdf',
-  heroBio: 'I build data pipelines and AI tools that find answers in documents, read handwriting and turn interview goals into study plans.',
+  heroBio: 'I build data pipelines and AI tools that help people search documents, read handwriting and prepare for interviews.',
   profileObjective: 'AI and data engineer building data pipelines and AI applications. Experience with PySpark, SQL, document retrieval and multi-agent workflows.',
   originsBio1: 'I’m a Computer Science undergraduate at RGUKT Nuzvid with a CGPA of approximately 9.35/10. I ranked 1,202nd in GATE 2026 with a score of 697. My machine learning and deep learning projects span handwriting recognition, visual search and document retrieval.',
   originsBio2: 'I use PyTorch for sequence modeling and combine LangChain, LangGraph and vector databases with FastAPI for retrieval and multi-agent applications. My focus is on NLP, multimodal models and optimizing systems for production.',

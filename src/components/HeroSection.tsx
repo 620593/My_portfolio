@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { motion, useInView } from 'motion/react';
 import { PERSONAL_INFO as profile } from '../data/portfolioData';
-import { Robot3DCanvas } from './Robot3DCanvas';
+import { IntroPortrait } from './IntroPortrait';
 import { ease, useSiteMotion } from './Motion';
 
 const specialties = ['RAG pipelines', 'Multi-agent AI', 'Data pipelines', 'Computer vision'];
@@ -23,7 +23,7 @@ function Specialty() {
   );
 }
 
-export function HeroSection({ onContact }: { onContact: () => void }) {
+export function HeroSection({ onContact, covered }: { onContact: () => void; covered: boolean }) {
   const [first, ...rest] = profile.name.split(' ');
   const { enabled } = useSiteMotion();
   const hero = useRef<HTMLElement>(null);
@@ -58,7 +58,7 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
             <span><MapPin size={16} /> {profile.location}</span>
           </motion.div>
         </div>
-        <Robot3DCanvas />
+        <IntroPortrait covered={covered} />
       </div>
     </section>
   );

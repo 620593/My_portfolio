@@ -71,15 +71,37 @@ h1 span { display: block; width: fit-content; padding: 0 .05em .1em 0; }
 .social a { flex: 0 0 44px; height: 44px; width: 44px; justify-content: center; }
 .social svg { stroke-width: 1.7; }
 .social span { border-left: 1px solid #536079; padding-left: 1.2rem; margin-left: .65rem; gap: .5rem; font-size: .905rem; }
-.robot-stage { height: clamp(450px, 68svh, 690px); width: 100%; position: relative; isolation: isolate; }
-.robot-stage::before,.robot-stage::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
-.robot-stage::before { inset: 0 -7%; background: radial-gradient(ellipse, #286ad959, transparent 68%); }
-.robot-stage::after { bottom: 1%; left: 23%; width: 54%; height: 5%;
-  border: 1px solid #61eaff73; border-radius: 50%; box-shadow: 0 0 14px #3dceff33, inset 0 0 14px #3dceff33;
-  background: radial-gradient(ellipse, #78ffff9c 0, #25b5fd38 33%, transparent 68%); }
-.robot-art { position: absolute; inset: 0 -7% 3%; pointer-events: none; }
-.robot-art canvas,.robot-art img { width: 100%; height: 100%; object-fit: contain; position: absolute; }
-.motion-toggle { position: absolute; bottom: 0; right: 0; color: #d1dbf3; border: 1px solid #7081a4; background: #101629; }
+/* A square viewport keeps the orthographic portrait undistorted on resize. */
+.intro-stage { position: relative; isolation: isolate; width: min(100%, clamp(360px, 68svh, 610px)); aspect-ratio: 1;
+  justify-self: center; color: #f4f9ff; }
+.intro-stage::before { content: ''; position: absolute; z-index: -1; inset: -8% -5% -4%; pointer-events: none;
+  background: linear-gradient(130deg, #0ac8efb3, #356ef993 52%, #ab5affce);
+  mask-image: radial-gradient(closest-side, #0008 60%, #000 70%, #0006 80%, transparent 100%); }
+.intro-source { position: absolute; inset: 9.5% auto auto 11.5%; width: 77%; height: 77%; border-radius: 50%;
+  object-fit: cover; pointer-events: none; box-shadow: 0 0 0 2px #8fefff, 0 0 0 7px #101a32, 0 0 0 8px #927bde; }
+.intro-stage[data-wide=true] video { width: 98%; height: 55.125%; top: 15.9375%; left: 1%; border-radius: 3%; }
+.intro-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro-stage:has(canvas:not([hidden])) video { opacity: 0; }
+.intro-controls,.intro-captions { position: absolute; left: 50%; transform: translateX(-50%); background: #070d1df5; }
+.intro-captions { width: max-content; max-width: 86%; text-align: center; bottom: 28%; border-radius: .6rem;
+  padding: .3rem .65rem; font-size: clamp(.875rem, 1.05vw, 1.05rem); line-height: 1.4; text-wrap: balance; }
+.intro-stage[data-wide=true] .intro-captions { bottom: 30%; max-width: 95%; }
+.intro-controls { display: flex; align-items: center; justify-content: center; top: 84%; transform: translate(-50%,-50%);
+  border: 1px solid #8698ba; box-shadow: 0 5px 24px #0008; border-radius: 3rem; padding: 3px 7px;
+  white-space: nowrap; font-size: .94rem; font-weight: 600; min-height: 52px; }
+.intro-controls button { min-width: 44px; min-height: 44px; display: flex; justify-content: center; align-items: center; gap: .48rem;
+  border-radius: 2rem; font-size: .9rem; }
+.intro-controls button:hover { background: #18344a; }
+.intro-audio { padding-inline: .5rem; width: 104px; }
+.intro-controls button[aria-pressed=true], .intro-play svg, .intro-audio svg { color: var(--cyan); }
+.intro-stage[data-active=false] .intro-play { padding-inline: .85rem; gap: .7rem; font-size: .97rem; }
+.intro-duration { font: 500 .875rem var(--code); border-left: 1px solid #556280; padding-inline: .7rem; color: var(--secondary); }
+.intro-controls input { position: absolute; width: 75%; height: 26px; top: 100%; cursor: pointer;
+  appearance: none; background: linear-gradient(to right, var(--cyan) var(--played), #8596b9 var(--played)) center / 100% 3px no-repeat; }
+.intro-controls input::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 9px #53efff88; }
+.intro-controls input::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); border: 0; }
+.motion-toggle { position: absolute; top: 0; right: 0; color: #d1dbf3; border: 1px solid #7081a4; background: #101629; }
 .stack-strip { border-bottom: 1px solid var(--line); background: #0d1021; }
 .stack-strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-block: 1.5rem; }
 .stack-strip .wrap span { display: contents; font: 600 clamp(.82rem,1.12vw,1.1rem) var(--code); color: #c3cce4; letter-spacing: .03em; white-space: nowrap; }
@@ -98,7 +120,7 @@ h1 span { display: block; width: fit-content; padding: 0 .05em .1em 0; }
   .stack-strip .wrap span:nth-child(n+7) { display: none; }
   .btn { padding-inline: 1.1rem; }
   .hero-grid { min-height: min(72svh, 650px); }
-  .robot-stage { height: min(58vw,550px); }
+  .intro-stage { width: 100%; }
 }
 @media (max-width: 740px) {
   :root { --gutter: max(18px, 5vw); --header: 64px; }
@@ -114,8 +136,7 @@ h1 span { display: block; width: fit-content; padding: 0 .05em .1em 0; }
   .actions { gap: .75rem; }
   .btn { min-height: 48px; font-size: .9375rem; padding-inline: 1.15rem; }
   .resume { min-height: 44px; padding-inline: .85rem; gap: .4rem; }
-  .robot-stage { height: clamp(310px, 91vw, 430px); }
-  .robot-art, .robot-stage::before { left: -4%; right: -4%; }
+  .intro-stage { max-width: 420px; }
   .stack-strip .wrap span:nth-child(n+4) { display: none; }
 }
 @media (max-width: 370px) {
@@ -223,7 +244,7 @@ dialog::backdrop { background: #030513dc; backdrop-filter: blur(8px); }
 .contact-modal { width: min(92%, 530px); }
 .contact-modal form { display: grid; gap: .9rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
 form p { color: var(--secondary); font-size: .9375rem; }
-input,textarea { display: block; padding: .625rem .875rem; border-radius: .65rem; width: 100%;
+form input,form textarea { display: block; padding: .625rem .875rem; border-radius: .65rem; width: 100%;
   border: 1px solid #71819d; background: #090e1e; font-size: 1rem; color: var(--text); }
 .terminal .modal-inner { height: 70dvh; }
 .terminal form { display: flex; gap: 1rem; align-items: center; padding: 1rem; }

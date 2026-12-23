@@ -22,7 +22,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <Navbar onOpenResume={resume} onOpenTerminal={() => setDialog('terminal')} onContact={contact} />
       <main id="main">
-        <HeroSection onContact={contact} />
+        <HeroSection onContact={contact} covered={dialog !== null} />
         <TechMarquee />
         <OriginsSection />
         <ProjectsSection />
